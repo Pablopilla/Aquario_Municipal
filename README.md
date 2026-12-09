@@ -7,6 +7,8 @@
 
 Análise estatística de dados operacionais do **Aquário Municipal de São Paulo**, relacionando **qualidade da água**, **visitação**, **ruído**, **ocorrências veterinárias** e **especificações dos tanques**, com foco em **bem-estar animal** e **otimização da operação**.
 
+Importante: esta é uma simulação didática. Não se trata de auditoria realizada para um aquário real.
+
 ---
 
 ## 📌 Contexto
