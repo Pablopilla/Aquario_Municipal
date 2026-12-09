@@ -1,154 +1,119 @@
-# 🦈 Auditoria Operacional | Aquário Municipal de São Paulo
+# 🐠 Desafio Aquário Municipal de SP
 
-> Diagnóstico de qualidade da água e bem-estar animal com **Python, Pandas e Estatística Aplicada**.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Pablopilla/Desafio-Aquario-SP/blob/main/notebooks/Desafio_Aquario_SP.ipynb)
+![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Charts-3F4F75?logo=plotly&logoColor=white)
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
-![Plotly](https://img.shields.io/badge/Plotly-3F4F75?logo=plotly&logoColor=white)
-![Seaborn](https://img.shields.io/badge/Seaborn-4C72B0)
-![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
-
----
-
-## 📌 Sobre o projeto
-
-Case de análise de dados desenvolvido em equipe para a **Divisão de Biomonitoramento e Inteligência de Dados** do Aquário Municipal de São Paulo (cenário fictício de estudo).
-
-**Objetivo:** identificar riscos à qualidade da água e ao bem-estar animal e propor intervenções que conciliem **segurança biológica** e **sustentabilidade financeira**.
-
-O projeto analisa quatro bases de dados (qualidade da água, visitação diária, cadastro técnico dos recintos e ocorrências veterinárias) e entrega um **relatório executivo** com diagnóstico, respostas técnicas e plano de ação para a diretoria.
+Análise estatística de dados operacionais do **Aquário Municipal de São Paulo**, relacionando **qualidade da água**, **visitação**, **ruído**, **ocorrências veterinárias** e **especificações dos tanques**, com foco em **bem-estar animal** e **otimização da operação**.
 
 ---
 
-## 🔎 Principais resultados
+## 📌 Contexto
 
-| Evidência | Resultado | Direcionamento |
-|---|---|---|
-| Oxigenação inadequada | 4 de 4 recintos; **196 de 1.440** medições (13,61%) abaixo do mínimo | Intervenção ambiental prioritária |
-| Temperatura fora da faixa | 3 de 4 recintos | Revisar termorregulação |
-| Visitantes × ruído / receita | r = +0,9897 / +0,9958 | Gerir a concentração de público |
-| Ruído × estresse animal | r = +0,59 | Atenuar exposição acústica |
-| Temperatura × oxigênio | r = −0,79 (geral) / −0,93 (tubarões) | Monitoramento térmico integrado |
+Case proposto pelo **Prof. Luyz Chiavini**, com bases de dados públicas no repositório [`ChiaviniK/case-aquario-dados`](https://github.com/ChiaviniK/case-aquario-dados).
 
-**Destaques:**
-- 🌡️ Quanto maior a temperatura, menor o oxigênio dissolvido (menor solubilidade e maior demanda metabólica).
-- 🐠 O recinto **Recife** teve a maior taxa de medições abaixo do mínimo (21,67%), seguido por **Tubarão** (15,56%), **Amazônia** (13,33%) e **Pinguim** (3,89%).
-- 👥 Finais de semana concentram mais de 4.100 visitantes/dia, com ruído de ~74 dB, contra ~49–52 dB nos dias úteis.
-- ⚠️ Correlação não implica causalidade: a análise é observacional e não atribui falhas a equipamentos sem inspeção.
+O aquário monitora continuamente parâmetros como temperatura, oxigênio dissolvido, pH e amônia em quatro grandes recintos. Ao mesmo tempo, recebe um fluxo variável de visitantes ao longo da semana e em feriados. O desafio é usar estatística descritiva e correlação para responder:
 
----
+- Os parâmetros da água estão dentro dos limites seguros para as espécies?
+- A presença de público afeta o ruído e, por consequência, o estresse dos animais?
+- Como a visitação se relaciona com a receita?
 
-## 📊 Visualizações
-
-| Matriz de correlação (Tubarões) | Temperatura × Oxigênio (Tubarões) |
-|:---:|:---:|
-| ![Matriz de correlação](images/fig1_matriz_correlacao.png) | ![Temperatura x Oxigênio](images/fig2_temperatura_oxigenio.png) |
-
-| Visitantes × Ruído por dia da semana | Oxigênio dissolvido por recinto |
-|:---:|:---:|
-| ![Visitantes e ruído](images/fig3_visitantes_ruido.png) | ![Boxplot de oxigênio](images/fig4_boxplot_oxigenio.png) |
-
----
-
-## 🗂️ Dados
-
-As bases são carregadas diretamente do repositório público do professor orientador:
+## 🗂️ Bases de dados
 
 | Base | Formato | Conteúdo |
-|---|---|---|
-| `qualidade_agua.csv` | CSV | 1.440 medições (4 recintos, 180 dias, 2 turnos): temperatura, oxigênio, pH, salinidade, amônia e turbidez |
-| `visitacao_diaria.csv` | CSV | Visitantes, nível de ruído e receita por dia |
-| `tanques_recintos.json` | JSON | Cadastro técnico e faixas seguras de cada recinto |
-| `ocorrencias_veterinarias.json` | JSON | Ocorrências veterinárias e índice de estresse (208 registros) |
+|------|---------|----------|
+| `qualidade_agua` | CSV | Medições de temperatura, oxigênio dissolvido, pH e amônia por tanque |
+| `visitacao_diaria` | CSV | Total de visitantes, nível médio de ruído (dB), tipo de dia e receita total (R$) |
+| `tanques_recintos` | JSON | Nome do recinto e faixas seguras de temperatura, oxigênio, pH e limite de amônia |
+| `ocorrencias_veterinarias` | JSON | Registros veterinários com índice de estresse (208 registros) |
 
-Fonte: [ChiaviniK/case-aquario-dados](https://github.com/ChiaviniK/case-aquario-dados)
+**Tanques analisados:** `TQ-01-TUBARAO` · `TQ-02-RECIFE` · `TQ-03-PINGUIM` · `TQ-04-AMAZONIA`
 
----
+## 🔎 Perguntas e resultados
 
-## 🧪 Metodologia
+### 1. Temperatura × Oxigênio Dissolvido
+- Correlação de **r = −0,79** (forte e negativa).
+- Quanto maior a temperatura, menor a solubilidade dos gases na água, o que reduz o oxigênio dissolvido disponível.
+- Análise detalhada no tanque dos tubarões, com heatmap de correlação e gráfico de dispersão com regressão linear (OLS) e limites seguros de oxigênio (6,0 a 8,5 mg/L).
 
-1. **Carga e inspeção** das quatro bases (`info()`, `describe()`).
-2. **Estatística descritiva** por variável e por recinto.
-3. **Correlação de Pearson e covariância** entre variáveis numéricas.
-4. **Análise por recinto**, comparando as medições com as faixas seguras do cadastro técnico (média geral não serve como limite universal, pois os biomas são distintos).
-5. **Visualização** com Seaborn, Matplotlib e Plotly (heatmap, dispersão com regressão OLS, eixo duplo e boxplot).
-6. **Recomendações** com plano de ação, cronograma e indicadores.
+### 2. Visitantes × Ruído × Estresse
+- Visitantes e ruído: **r = +0,9897**.
+- Ruído e índice de estresse (208 registros veterinários): **r = +0,59**.
+- Os resultados sustentam medidas de controle acústico, **sem comprovar que o ruído seja a única causa do estresse** (correlação não implica causalidade).
+- Gráfico de eixo duplo com média de visitantes e ruído por dia da semana, comparando dias comuns com feriados.
 
----
+### 3. Visitantes × Receita
+- Covariância de aproximadamente **199,43 milhões**, valor que depende das unidades (pessoas × reais) e por isso não é comparável diretamente.
+- Correlação de **r = +0,9958**, pois a correlação padroniza a covariância pelo produto dos desvios padrão e fica entre −1 e +1.
+- Conclusão: associação linear positiva quase perfeita entre visitação e receita.
 
-## ✅ Recomendações à diretoria
+### 4. Tanques fora dos limites seguros
+A base de qualidade da água foi cruzada com as especificações dos tanques (`merge`), e as faixas seguras, guardadas em dicionários, foram expandidas em colunas de mínimo e máximo. **Todos os quatro tanques** ultrapassaram os limites em pelo menos um parâmetro:
 
-1. **Controle térmico:** inspeção de chillers e circulação, manutenção preventiva e alertas por recinto.
-2. **Gestão de visitação e ruído:** agendamento por horário, limite de ocupação simultânea, incentivo a dias úteis e avaliação de isolamento acústico.
-3. **Oxigenação automatizada:** sensores calibrados, alarmes e aeração preventiva com contingência.
+| Tanque | Temperatura | Oxigênio dissolvido | pH | Amônia |
+|--------|:-----------:|:-------------------:|:--:|:------:|
+| TQ-01-TUBARAO | 59 | 56 | 0 | 114 |
+| TQ-02-RECIFE | 80 | 78 | 0 | 256 |
+| TQ-03-PINGUIM | 0 | 14 | 0 | 36 |
+| TQ-04-AMAZONIA | 9 | 48 | 0 | 110 |
 
-O relatório completo traz responsáveis, cronograma (0–90 dias) e indicadores de acompanhamento.
+*Valores indicam o número de medições fora da faixa segura.* O **TQ-02-RECIFE** concentra o maior volume de desvios. Um boxplot do oxigênio dissolvido por tanque, com os limites de cada recinto, ilustra a distribuição.
 
----
+## 🛠️ Tecnologias
 
-## 🚀 Como executar
+- **Python 3**
+- **Pandas** e **NumPy** para manipulação e análise
+- **Matplotlib** e **Seaborn** para heatmap de correlação
+- **Plotly** (Express e Graph Objects) para gráficos interativos
+- **Statsmodels** para a linha de tendência OLS
+- **Google Colab** como ambiente de execução
 
-**Opção 1: Google Colab (recomendado)**
+## 🧭 Etapas da análise
 
-1. Abra o notebook no Colab.
-2. Execute as células em ordem.
-
-**Opção 2: Localmente**
-
-```bash
-# Clonar o repositório
-git clone https://github.com/Pablopilla/NOME-DO-REPOSITORIO.git
-cd NOME-DO-REPOSITORIO
-
-# Instalar as dependências
-pip install pandas numpy matplotlib seaborn plotly statsmodels
-
-# Executar o script ou abrir o notebook
-python case_aquario.py
-```
-
-> 💡 O `statsmodels` é necessário para a linha de regressão (`trendline='ols'`) do Plotly.
-
----
+1. Carga das quatro bases direto do GitHub
+2. Análise exploratória (`.info()`, `.describe()`, `.head()`)
+3. Correlação e covariância (`.corr()`, `.cov()`)
+4. Cruzamento de bases (`pd.merge`) e expansão de faixas seguras
+5. Contagem de medições fora dos limites por tanque
+6. Visualizações interativas e conclusões por questão
 
 ## 📁 Estrutura do repositório
 
 ```
-├── README.md
-├── case_aquario.py                          # Código da análise (exportado do Colab)
-├── Relatorio_Executivo_Aquario_Municipal.pdf # Relatório executivo completo
-└── images/                                  # Figuras usadas neste README
+Desafio-Aquario-SP/
+├── notebooks/
+│   └── Desafio_Aquario_SP.ipynb
+├── reports/
+│   └── relatorio_executivo.pdf
+├── requirements.txt
+└── README.md
 ```
 
----
+## ▶️ Como executar
 
-## ⚠️ Limitações
+**No Google Colab (recomendado):** clique no botão **Open in Colab** no topo deste README e execute as células em ordem. As bases são carregadas diretamente da internet, sem precisar baixar nada.
 
-- Análise observacional: não confirma falha de equipamento, duração dos desvios nem turnos críticos.
-- Uma medição abaixo do limite biológico não é, necessariamente, um outlier estatístico.
-- A conformidade de pH e a temperatura dos demais recintos foram validadas conforme as anotações do cadastro técnico.
+**Localmente:**
 
----
+```bash
+git clone https://github.com/Pablopilla/Desafio-Aquario-SP.git
+cd Desafio-Aquario-SP
+pip install -r requirements.txt
+jupyter notebook notebooks/Desafio_Aquario_SP.ipynb
+```
 
-## 👥 Equipe
+## 👥 Autores
 
-Projeto desenvolvido em grupo no módulo **Ciência de Dados com Python, Pandas e Estatística Aplicada**.
+Projeto desenvolvido em equipe.
+Alvaro
+Diogo
+Leandro S1
+Marcus M1
+Pablo H
+Lucilene
+Silvana T
+Lucas A2
 
-| Integrante |
-|---|
-| Alvaro |
-| Diogo |
-| Leandro S1 |
-| Marcus M1 |
-| **Pablo H** |
-| Lucilene |
-| Silvana T |
-| Lucas A2 |
-
-**Orientador:** Prof. Luyz Chiavini
-
----
-
-## 📬 Contato
-
-**Pablo H.** | [LinkedIn](https://linkedin.com/in/pablohpp) | [GitHub](https://github.com/Pablopilla)
+## Créditos
+Case e bases de dados: **Prof. Luyz Chiavini** · [`case-aquario-dados`](https://github.com/ChiaviniK/case-aquario-dados)
